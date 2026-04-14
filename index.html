@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTELLIGENT - Jamoa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--cyan:#00f2ff;--blue:#0066ff;--purple:#a855f7;--gold:#FFD700;--dark:#0a0a0f;--dark-2:#12121a;--text:#fff;--text-muted:#8a8a9a}
+        body{font-family:'Rajdhani',sans-serif;background:var(--dark);color:var(--text);line-height:1.6;min-height:100vh;overflow-x:hidden}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px}
+        .bg-particles{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 20% 80%,rgba(0,102,255,.1) 0%,transparent 40%),radial-gradient(circle at 80% 20%,rgba(168,85,247,.1) 0%,transparent 40%),radial-gradient(circle at 50% 50%,rgba(0,242,255,.05) 0%,transparent 50%);pointer-events:none;z-index:0}
+        header{position:fixed;width:100%;top:0;z-index:100;padding:20px 0;background:linear-gradient(to bottom,rgba(10,10,15,.9),transparent)}
+        header .container{display:flex;justify-content:center}
+        .logo{display:flex;align-items:center;gap:15px}
+        .logo-icon{width:50px;height:50px}
+        .logo-icon svg{width:100%;height:100%;animation:rotate 20s linear infinite}
+        @keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+        .logo-text{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:700;letter-spacing:8px;display:flex}
+        .logo-text .letter{background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:letterFloat 3s ease-in-out infinite}
+        @keyframes letterFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+        .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:80px;overflow:hidden}
+        .hero-bg{position:absolute;width:100%;height:100%;top:0;left:0}
+        .hero-circle{position:absolute;border-radius:50%;border:1px solid rgba(0,242,255,.1)}
+        .circle-1{width:600px;height:600px;top:-200px;right:-200px;animation:pulse 8s ease-in-out infinite}
+        .circle-2{width:400px;height:400px;bottom:-100px;left:-100px;animation:pulse 6s ease-in-out infinite reverse}
+        .circle-3{width:200px;height:200px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,242,255,.1) 0%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+        @keyframes pulse{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:.6;transform:scale(1.05)}}
+        .hero-content{position:relative;z-index:1;text-align:center}
+        .hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(0,242,255,.3);padding:10px 25px;border-radius:50px;font-size:.9rem;font-weight:600;letter-spacing:3px;margin-bottom:30px}
+        .badge-dot{width:8px;height:8px;background:var(--cyan);border-radius:50%;animation:blink 1.5s ease-in-out infinite}
+        @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+        .hero h1{font-family:'Orbitron',sans-serif;font-size:4rem;font-weight:900;margin-bottom:20px;letter-spacing:5px}
+        .highlight{background:linear-gradient(135deg,var(--cyan),var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .hero p{font-size:1.3rem;color:var(--text-muted);margin-bottom:50px;letter-spacing:2px}
+        .hero-stats{display:flex;justify-content:center;gap:60px}
+        .stat{text-align:center}
+        .stat-number{display:block;font-family:'Orbitron',sans-serif;font-size:3rem;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .stat-label{font-size:1rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:3px}
+        .team{padding:100px 0;position:relative;z-index:1}
+        .section-header{text-align:center;margin-bottom:60px}
+        .section-tag{display:inline-block;font-size:.85rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--cyan);margin-bottom:15px;position:relative}
+        .section-tag::before,.section-tag::after{content:'';position:absolute;top:50%;width:40px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+        .section-tag::before{right:calc(100% + 15px)}
+        .section-tag::after{left:calc(100% + 15px);background:linear-gradient(90deg,transparent,var(--cyan))}
+        .section-header h2{font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:700;letter-spacing:3px}
+        .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+        .card{background:var(--dark-2);border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05);opacity:0;transform:translateY(50px);transition:all .5s ease}
+        .card.visible{opacity:1;transform:translateY(0)}
+        .card:hover{transform:translateY(-10px);border-color:rgba(0,242,255,.3)}
+        .card-image{position:relative;width:100%;height:320px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+        .card-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+        .card:hover .card-image img{transform:scale(1.1)}
+        .card-image .placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px}
+        .card-leader .placeholder{background:linear-gradient(135deg,#2a2510,#1a1808);border-bottom:4px solid #FFD700}
+        .card-web .placeholder{background:linear-gradient(135deg,#0a1a2a,#051018);border-bottom:4px solid var(--cyan)}
+        .card-admin .placeholder{background:linear-gradient(135deg,#1a0a2a,#100818);border-bottom:4px solid var(--purple)}
+        .placeholder svg{width:80px;height:80px;color:rgba(255,255,255,.2)}
+        .placeholder span{font-family:'Orbitron',sans-serif;font-size:.9rem;color:rgba(255,255,255,.3);letter-spacing:2px}
+        .card-content{padding:25px;text-align:center}
+        .role-badge{display:inline-block;font-size:.75rem;font-weight:600;padding:5px 15px;border-radius:20px;letter-spacing:1px;margin-bottom:15px}
+        .card-leader .role-badge{background:rgba(255,215,0,.2);color:#FFD700}
+        .card-web .role-badge{background:rgba(0,242,255,.2);color:var(--cyan)}
+        .card-admin .role-badge{background:rgba(168,85,247,.2);color:var(--purple)}
+        .card-content h3{font-family:'Orbitron',sans-serif;font-size:1.2rem;font-weight:600;margin-bottom:8px;letter-spacing:1px}
+        .card-content p{color:var(--text-muted);font-size:.9rem}
+        .card-footer{display:flex;justify-content:center;gap:10px;padding:0 25px 25px}
+        .skill{padding:5px 15px;background:rgba(255,255,255,.05);border-radius:20px;font-size:.8rem;color:var(--text-muted);border:1px solid rgba(255,255,255,.1)}
+        .about{padding:100px 0;background:var(--dark-2);position:relative;z-index:1}
+        .about-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+        .about-visual{position:relative;height:400px}
+        .hex-grid{position:relative;width:100%;height:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px}
+        .hex{width:100px;height:115px;background:linear-gradient(135deg,rgba(0,242,255,.1),rgba(168,85,247,.1));clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);border:1px solid rgba(0,242,255,.3);animation:hexPulse 3s ease-in-out infinite}
+        .hex:nth-child(2){animation-delay:.5s}.hex:nth-child(3){animation-delay:1s}.hex:nth-child(4){animation-delay:1.5s}.hex:nth-child(5){animation-delay:2s}.hex:nth-child(6){animation-delay:2.5s}
+        @keyframes hexPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+        .about-content h2{font-family:'Orbitron',sans-serif;font-size:2rem;margin-bottom:20px;letter-spacing:2px}
+        .about-content>p{color:var(--text-muted);font-size:1.1rem;margin-bottom:40px;line-height:1.8}
+        .about-features{display:flex;flex-direction:column;gap:25px}
+        .feature{display:flex;gap:20px;align-items:flex-start}
+        .feature-icon{width:50px;height:50px;min-width:50px;background:linear-gradient(135deg,var(--cyan),var(--blue));border-radius:12px;display:flex;align-items:center;justify-content:center}
+        .feature-icon svg{width:24px;height:24px;color:var(--dark)}
+        .feature h4{font-size:1.1rem;margin-bottom:5px}
+        .feature p{color:var(--text-muted);font-size:.9rem}
+        footer{padding:40px 0;background:var(--dark);border-top:1px solid rgba(255,255,255,.05)}
+        .footer-content{text-align:center}
+        .footer-logo{font-family:'Orbitron',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:5px;margin-bottom:15px;background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        footer p{color:var(--text-muted);font-size:.9rem}
+        @media(max-width:968px){.about-wrapper{grid-template-columns:1fr}.about-visual{height:250px}}
+        @media(max-width:768px){.hero h1{font-size:2.2rem}.hero-stats{gap:30px}.stat-number{font-size:2rem}.team-grid{grid-template-columns:1fr}.section-header h2{font-size:1.8rem}}
+    </style>
+</head>
+<body>
+    <div class="bg-particles"></div>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 60 60" fill="none">
+                        <polygon points="30,5 55,20 55,45 30,55 5,45 5,20" stroke="url(#grad1)" stroke-width="2" fill="none"/>
+                        <polygon points="30,15 45,25 45,40 30,48 15,40 15,25" stroke="url(#grad1)" stroke-width="2" fill="none" opacity=".5"/>
+                        <circle cx="30" cy="30" r="8" fill="url(#grad1)"/>
+                        <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00f2ff"/><stop offset="100%" style="stop-color:#0066ff"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="letter">I</span><span class="letter">N</span><span class="letter">T</span><span class="letter">E</span><span class="letter">L</span><span class="letter">L</span><span class="letter">I</span><span class="letter">G</span><span class="letter">E</span><span class="letter">N</span><span class="letter">T</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="hero-bg">
+                <div class="hero-circle circle-1"></div>
+                <div class="hero-circle circle-2"></div>
+                <div class="hero-circle circle-3"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge"><span class="badge-dot"></span>SMART SCHOOL TEAM</div>
+                    <h1>Bizning <span class="highlight">Jamoa</span></h1>
+                    <p>Birgalikda yaratamiz, birgalikda rivojlantiramiz</p>
+                    <div class="hero-stats">
+                        <div class="stat"><span class="stat-number">3</span><span class="stat-label">A'zolar</span></div>
+                        <div class="stat"><span class="stat-number">1</span><span class="stat-label">Jamoa</span></div>
+                        <div class="stat"><span class="stat-number">2026</span><span class="stat-label">Yil</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="team" id="team">
+            <div class="container">
+                <div class="section-header"><span class="section-tag">A'zolar</span><h2>Jamoa Tarkibi</h2></div>
+                <div class="team-grid">
+                    <div class="card card-leader">
+                        <div class="card-image">
+                            <img src="./javohir.png" alt="Javohir" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <div class="placeholder" style="display:none">
+                                <svg  fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <span>RASM JOYLANG</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="role-badge">Jamoa Sardori</div>
+                            <h3>Javohir Ergashev</h3>
+                            <p>Jamoani boshqaradi va muvofiqlashtiradi</p>
+                        </div>
+                        <div class="card-footer"><div class="skill"><span>Leadership</span></div><div class="skill"><span>Management</span></div></div>
+                    </div>
+                    <div class="card card-web">
+                        <div class="card-image">
+                            <img src="./fardiz.jpg" alt="Fardiz" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <div class="placeholder" style="display:none">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <span>RASM JOYLANG</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="role-badge">Web Admin</div>
+                            <h3>Fardiz</h3>
+                            <p>Veb-sayt yaratish va rivojlantirish</p>
+                        </div>
+                        <div class="card-footer"><div class="skill"><span>Web Dev</span></div><div class="skill"><span>Design</span></div></div>
+                    </div>
+                    <div class="card card-admin">
+                        <div class="card-image">
+                            <img src="./image.png" alt="Sardor" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <div class="placeholder" style="display:none">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <span>RASM JOYLANG</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="role-badge">Admin 2</div>
+                            <h3>Sardor Tojiboyev</h3>
+                            <p>Tizimni nazorat qilish va ma'muriy vazifalar</p>
+                        </div>
+                        <div class="card-footer"><div class="skill"><span>Admin</span></div><div class="skill"><span>Support</span></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-wrapper">
+                    <div class="about-visual"><div class="hex-grid"><div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex"></div><div class="hex"></div></div></div>
+                    <div class="about-content">
+                        <span class="section-tag">Haqida</span>
+                        <h2>Intelligent Jamoasi</h2>
+                        <p>Intelligent - bu Smart School platformasida faoliyat yurituvchi professional jamoa. Biz veb-texnologiyalar, dasturlash va ta'lim sohasida bilim va tajribaga ega a'zolardan tashkil topganmiz.</p>
+                        <div class="about-features">
+                            <div class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div><h4>Professional Jamoa</h4><p>Tajribali va bilimli a'zolar</p></div></div>
+                            <div class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><h4>Doimiy Rivojlanish</h4><p>Yangilanib boruvchi bilimlar</p></div></div>
+                            <div class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><h4>Birgalikda Ishlash</h4><p>Hamjihatlik va o'zaro yordam</p></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container"><div class="footer-content"><div class="footer-logo"><span>INTELLIGENT</span></div><p>&copy; 2026 - Smart School Jamoasi</p></div></div>
+    </footer>
+    <script>
+        const letters=document.querySelectorAll('.letter');letters.forEach((l,i)=>l.style.animationDelay=`${i*.1}s`);
+        const cards=document.querySelectorAll('.card');const obs=new IntersectionObserver(e=>e.forEach((entry,i)=>{if(entry.isIntersecting){setTimeout(()=>entry.target.classList.add('visible'),i*150)}}),{threshold:.1});cards.forEach(c=>obs.observe(c));
+    </script>
+</body>
+</html>
